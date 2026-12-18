@@ -3,7 +3,7 @@ export const site = {
  headline:'Turning complex data into systems that drive decisions.',
  intro:'I build reliable data pipelines, analytical products, and machine learning workflows that make data useful at scale.',
  location:'Addis Ababa, Ethiopia',timezone:'UTC+3 | Remote worldwide',
- email:'zemberhanu@gmail.com', linkedin:'https://www.linkedin.com/in/zelalem-b-bogale',github:'https://github.com/ZelaBerh',
+ email:'zemberhanu@gmail.com', linkedin:'https://www.linkedin.com/in/zelalem-b-bogale',github:'https://github.com/ZelaBerh', telegram:'https://t.me/ZolaB', telegramUsername:'@ZolaB',
  url:'https://zelalem-b-bogale-portfolio.vercel.app',
  cv:'/cv',languages:['English','Amharic','French'],
  about:'My work sits at the intersection of data engineering, business intelligence, and applied machine learning. My engineering background shaped how I approach data and machine learning: as connected systems that must be designed, tested and understood end to end. My MBA adds a business lens to those technical decisions.',

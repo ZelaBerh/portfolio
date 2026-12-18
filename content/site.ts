@@ -18,19 +18,24 @@ export const pillars=[
 export type ExperienceDetail = { text: string; link?: { label: string; url: string }; after?: string };
 export const experience: { role: string; company: string; url: string; mode: string; period: string; details: ExperienceDetail[] }[] = [
  {role:'Analyst',company:'Space in Africa',url:'https://spaceinafrica.com/',mode:'Remote',period:'Mar 2026 - Present',details:[
-  {text:'Reconcile national budget, satellite and investment data across sources. Contributed analysis of $828.37M in government space budgets and three forecasts through 2030 to the ',link:{label:'African Space Industry Annual Report 2026',url:'https://spaceinafrica.com/product/african-space-industry-annual-report-2026/'},after:'.'}
+  {text:'Reconcile national space budgets, satellite data and investment figures across sources, resolving discrepancies to build consistent datasets for industry analysis.'},
+  {text:'Analyzed $828.37M in government space budgets to support evidence-based assessment of African space-sector spending.'},
+  {text:'Contributed three forecasts through 2030 to the ',link:{label:'African Space Industry Annual Report 2026',url:'https://spaceinafrica.com/product/african-space-industry-annual-report-2026/'},after:', helping contextualize the sector’s future growth.'}
  ]},
  {role:'Sustainability Data Engineer',company:'Hydrus AI Inc.',url:'https://hydrus.ai/',mode:'Remote, USA',period:'Feb 2025 - Oct 2026',details:[
-  {text:'Developed workforce demographic metrics for New York Life. Reconciled preliminary results against source snapshots and identified the historical data needed to calculate new-hire and attrition metrics.'},
-  {text:'Built SQL-based calculation and validation workflows for enterprise reporting. Developed Power BI dashboards and reporting KPIs for New York Life, MCH Group (Art Basel) and Ultragenyx.'},
+  {text:'Developed workforce demographic metrics for New York Life, reconciling preliminary results against source snapshots and identifying historical records required for reliable new-hire and attrition calculations.'},
+  {text:'Built SQL-based calculation and validation workflows for enterprise reporting, alongside Power BI dashboards and reporting KPIs for New York Life, MCH Group (Art Basel) and Ultragenyx.'},
   {text:'Documented platform data and calculation workflows to help users trace source data, review calculation steps and reproduce reporting outputs.'}
  ]},
  {role:'Data and LLM Engineer (Contract)',company:'Turing',url:'https://www.turing.com/',mode:'Remote, USA',period:'Jun 2023 - Jul 2025',details:[
-  {text:'Built SQL and Databricks analytics workflows, Python forecasting models and interactive Power BI reports for decision support.'},
-  {text:'Prepared structured datasets and repeatable benchmark checks for LLM evaluation. Analyzed errors in model reasoning and execution.'}
+  {text:'Built SQL and Databricks analytics workflows to prepare structured datasets for analysis and decision support.'},
+  {text:'Developed Python forecasting models and interactive Power BI reports to make analytical results accessible and support planning.'},
+  {text:'Prepared structured evaluation datasets and repeatable benchmark checks for large language models, analyzing errors in model reasoning and execution.'}
  ]},
  {role:'Head of Business Intelligence & Machine Learning',company:'A2SV',url:'https://www.a2sv.org/',mode:'Hybrid',period:'Oct 2019 - Jan 2023',details:[
-  {text:'Led an 11-person BI team and coordinated analytical requirements and delivery across functions. Used Tableau and Google Analytics to assess product and organizational performance.'}
+  {text:'Led an 11-person business intelligence team, coordinating analytical delivery and supporting collaboration across functions.'},
+  {text:'Worked with cross-functional stakeholders to translate analytical requirements into reporting and performance assessment priorities.'},
+  {text:'Used Tableau and Google Analytics to assess product and organizational performance, translating data into insights for decision-making.'}
  ]}
 ];
 export const certifications=['Power BI for Data Analysts','Python Data Analysis','SQL: Data Reporting and Analysis','R for Data Science','Google Analytics','Agile Foundations','Atlassian Agile Project Management','Google Project Management Professional Certificate'];

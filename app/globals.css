@@ -154,3 +154,8 @@ header{background:color-mix(in srgb,var(--bg) 90%,var(--panel))!important;backdr
 .data-stage-controls button[aria-pressed=true] .data-tool-logo{border-color:var(--stage-color);box-shadow:0 0 10px color-mix(in srgb,var(--stage-color) 24%,transparent)}
 .data-scene{height:clamp(245px,36vw,400px)}
 @media(max-width:700px){.data-stage-controls button{padding:13px 12px}.data-stage-controls .data-tool-logos{gap:5px}.data-stage-controls .data-tool-logo{width:34px;height:34px;padding:5px}}
+
+/* A lightweight, pointer-transparent data-packet trail. */
+.data-cursor-trail{position:fixed;inset:0;width:100vw;height:100vh;z-index:15;pointer-events:none;display:block}
+@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){.data-cursor-trail{display:none}}
+@media print{.data-cursor-trail{display:none}}

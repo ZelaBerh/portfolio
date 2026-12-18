@@ -79,3 +79,43 @@ header{background:color-mix(in srgb,var(--bg) 90%,var(--panel))!important;backdr
 .folio-company a{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);text-underline-offset:4px}.folio-company a:hover,.cv-company-link:hover{color:var(--violet);text-decoration-color:currentColor}.cv-company-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.folio-awards-band{border-block:1px solid var(--border);background:color-mix(in srgb,var(--violet) 4%,var(--bg))}.folio-awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.folio-award{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr) 20px;gap:15px;padding:24px;background:var(--panel);border:1px solid var(--border);border-radius:11px;min-width:0}.folio-award:first-child{grid-column:1/-1;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 8%,var(--panel)),var(--panel))}.folio-award-meta{display:flex;flex-direction:column;justify-content:space-between;font:11px ui-monospace,Consolas,monospace;color:var(--muted)}.folio-award-meta span:first-child{font-size:16px;font-weight:800;color:var(--accent)}.folio-award-theme{font:10px ui-monospace,Consolas,monospace;color:var(--violet);letter-spacing:.08em}.folio-award h3{font-size:19px;font-weight:800;letter-spacing:-.03em;margin:9px 0 4px}.folio-award-issuer{font-size:12px;color:var(--accent);font-weight:700}.folio-award-context{font-size:13px;line-height:1.7;color:var(--muted);margin-top:12px}.folio-award-symbol{font-size:19px;color:var(--accent)}@media(max-width:700px){.folio-awards{grid-template-columns:1fr}.folio-award:first-child{grid-column:auto}.folio-award{grid-template-columns:45px minmax(0,1fr) 15px;padding:18px;gap:10px}}
 
 .folio-about{font-size:14px;line-height:1.7;color:var(--muted);max-width:550px;margin-top:15px;border-left:2px solid var(--signal);padding-left:14px}.case-diagram{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:20px 12px;margin:12px 0 24px;border:1px solid var(--border);border-radius:11px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 7%,var(--panel)),var(--panel))}.case-diagram-unit{display:flex;align-items:center;gap:8px;min-width:0;flex:1}.case-diagram-unit:last-child{flex:0 1 auto}.case-diagram-node{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:7px;background:var(--panel);padding:12px;min-width:112px;flex:1;min-height:75px}.case-diagram-node small{display:block;color:var(--accent);font:10px ui-monospace,Consolas,monospace;margin-bottom:6px}.case-diagram-node strong{font-size:12px;line-height:1.35;display:block}.case-diagram-arrow{color:var(--violet);font-size:20px;font-weight:bold}@media(max-width:650px){.case-diagram{flex-wrap:wrap}.case-diagram-unit{flex:1 1 40%;min-width:130px}.case-diagram-unit:last-child{flex:1 1 40%}.case-diagram-node{min-width:95px}}
+
+/* Interactive data architecture: a projected 3D scene and pointer-reactive surfaces. */
+.folio{isolation:isolate}
+.data-cursor-light{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:-1;opacity:0;transition:opacity .25s}
+.data-cursor-light:before{content:"";position:absolute;width:660px;height:660px;left:-330px;top:-330px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 17%,transparent),color-mix(in srgb,var(--violet) 7%,transparent) 35%,transparent 70%)}
+.folio-hero{isolation:isolate}
+.folio-hero:after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 -16vw;background:radial-gradient(ellipse at 78% 60%,color-mix(in srgb,var(--violet) 13%,transparent),transparent 55%),repeating-linear-gradient(120deg,transparent 0 58px,color-mix(in srgb,var(--accent) 5%,transparent) 59px 60px,transparent 61px 110px);mask-image:linear-gradient(90deg,transparent 30%,black 85%,transparent)}
+.folio-identity,.folio-discipline,.folio-work-band .project-card,.folio-award{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .22s ease-out,box-shadow .25s,border-color .25s,background .25s}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .folio-identity[data-depth],.folio-discipline[data-depth],.folio-work-band .project-card[data-depth],.folio-award[data-depth]{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px);box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 15%,transparent);border-color:color-mix(in srgb,var(--accent) 50%,var(--border));z-index:1}
+ .folio-identity[data-depth],.folio-discipline[data-depth],.folio-work-band .project-card[data-depth],.folio-award[data-depth]{background-image:radial-gradient(ellipse at var(--card-x,50%) var(--card-y,50%),color-mix(in srgb,var(--accent) 12%,transparent),transparent 65%)}
+}
+.data-experience{padding-top:72px;padding-bottom:14px}
+.data-experience-head{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:end;margin-bottom:24px}
+.data-experience-head h2{font-size:clamp(30px,3.5vw,47px);line-height:1.12;letter-spacing:-.05em;font-weight:800;margin-top:12px}
+.data-experience-head p{max-width:430px;font-size:15px;line-height:1.7;color:var(--muted)}
+.data-console{border:1px solid #344a67;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1c3659 0%,#101e34 58%,#0a1527 100%);color:#edf6ff;box-shadow:0 16px 56px #0b24472e}
+.data-console-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid #7b9fc433;font-size:12px;color:#b7cce1;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.data-console-top>span{display:flex;align-items:center;gap:10px}
+.data-console-top i{width:7px;height:7px;border-radius:50%;background:#55e3d2;box-shadow:0 0 12px #55e3d2}
+.data-console-top button{padding:6px 11px;border:1px solid #527293;border-radius:6px;color:#e9f4ff;background:#132946;cursor:pointer}
+.data-console-top button:hover{background:#254469}
+.data-scene{height:clamp(245px,34vw,375px);position:relative;overflow:hidden;isolation:isolate}
+.data-scene canvas{width:100%;height:100%;display:block}
+.data-scene-hint{position:absolute;bottom:12px;left:22px;font:10px ui-monospace,SFMono-Regular,Consolas,monospace;color:#a9bed4}
+.data-stage-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #7b9fc43b;border-bottom:1px solid #7b9fc43b}
+.data-stage-controls button{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;min-width:0;padding:17px 20px;border-right:1px solid #7b9fc43b;border-top:2px solid transparent;cursor:pointer;background:#09182a80;transition:background .2s,border-color .2s}
+.data-stage-controls button:last-child{border-right:0}
+.data-stage-controls button:hover,.data-stage-controls button[aria-pressed=true]{background:#254369a1;border-top-color:var(--stage-color)}
+.data-stage-controls button[aria-pressed=true] span{color:var(--stage-color)}
+.data-stage-controls span{font-size:16px;font-weight:700;color:#edf6ff}
+.data-stage-controls small{font-size:11px;line-height:1.45;color:#b7cce1}
+.data-stage-detail{padding:18px 22px;display:grid;grid-template-columns:90px minmax(0,1fr) auto;align-items:baseline;gap:18px;min-height:91px}
+.data-stage-detail strong{font-size:14px}
+.data-stage-detail p{font-size:13px;line-height:1.65;color:#d4e2f0}
+.data-stage-detail>span{font:10px ui-monospace,SFMono-Regular,Consolas,monospace;color:#9db4cd}
+.data-console button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media(max-width:700px){.data-experience{padding-top:50px}.data-experience-head{grid-template-columns:1fr;gap:12px}.data-stage-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.data-stage-controls button:nth-child(2){border-right:0}.data-stage-controls button:nth-child(-n+2){border-bottom:1px solid #7b9fc43b}.data-stage-detail{grid-template-columns:1fr;gap:7px;min-height:150px;padding:17px}.data-scene-hint{display:none}.data-console-top{padding:12px 16px}.data-stage-controls button{padding:13px 16px}}
+@media(prefers-reduced-motion:reduce),(hover:none){.data-cursor-light,.data-scene-hint{display:none}.folio-identity,.folio-discipline,.folio-work-band .project-card,.folio-award{transform:none!important}}
+@media print{.data-experience,.data-cursor-light{display:none}}

@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
 const stages = [
-  { name: 'Ingest', stack: 'Collect records', tools: [['python','Python'],['mysql-icon','MySQL'],['postgresql','PostgreSQL']], detail: 'Capture structured and unstructured records from distributed sources, with schema checks and repeatable ingestion.' },
-  { name: 'Transform', stack: 'Clean, validate & model', tools: [['python','Python'],['apache-spark','Apache Spark'],['dbt-icon','dbt'],['databricks-icon','Databricks']], detail: 'Clean, validate, join and model raw records into consistent, tested datasets. The funnel represents filtering and the grid represents clean modeled rows.' },
-  { name: 'Store', stack: 'Persist & govern', tools: [['postgresql','PostgreSQL'],['googlebigquery','BigQuery'],['databricks-icon','Databricks']], detail: 'Organize trusted datasets in scalable storage with lineage, partitioning and governed access. The database cylinder and storage rack represent persistent datasets.' },
-  { name: 'Serve', stack: 'Deliver insight & predictions', tools: [['microsoft-power-bi','Power BI'],['tableau-icon','Tableau'],['fastapi-icon','FastAPI'],['scikitlearn','scikit-learn']], detail: 'Deliver actionable metrics, predictions and reliable data products to the people and systems that need them.' },
+  { name: 'Ingest', stack: 'Collect records', tools: [['python','Python'],['mysql-icon','MySQL'],['postgresql','PostgreSQL'],['microsoftexcel','Excel'],['google-analytics','Google Analytics'],['docker-icon','Docker']], detail: 'Capture structured and unstructured records from distributed sources, with schema checks and repeatable ingestion.' },
+  { name: 'Transform', stack: 'Clean, validate & model', tools: [['python','Python'],['apache-spark','Apache Spark'],['dbt-icon','dbt'],['databricks-icon','Databricks'],['pandas-icon','pandas'],['numpy','NumPy']], detail: 'Clean, validate, join and model raw records into consistent, tested datasets. The funnel represents filtering and the grid represents clean modeled rows.' },
+  { name: 'Store', stack: 'Persist & govern', tools: [['postgresql','PostgreSQL'],['googlebigquery','BigQuery'],['databricks-icon','Databricks'],['mysql-icon','MySQL'],['aws','AWS'],['google-cloud','Google Cloud']], detail: 'Organize trusted datasets in scalable storage with lineage, partitioning and governed access. The database cylinder and storage rack represent persistent datasets.' },
+  { name: 'Serve', stack: 'Deliver insight & predictions', tools: [['microsoft-power-bi','Power BI'],['tableau-icon','Tableau'],['fastapi-icon','FastAPI'],['scikitlearn','scikit-learn'],['r-lang','R'],['google-data-studio','Looker Studio']], detail: 'Deliver actionable metrics, predictions and reliable data products to the people and systems that need them.' },
 ] as const;
 
 type Point = [number, number, number];
@@ -243,7 +243,7 @@ export function PipelineScene() {
       <div className="data-console-top"><span><i/> Interactive pipeline model</span><button type="button" onClick={toggle} aria-pressed={paused}>{paused?'▶ Resume':'Ⅱ Pause'}</button></div>
       <div ref={scene} className="data-scene"><canvas ref={canvas} aria-hidden="true"/><span className="data-scene-hint">Move your cursor to change perspective</span></div>
       <div className="data-stage-controls" role="group" aria-label="Pipeline stages">
-        {stages.map((stage,i)=><button type="button" key={stage.name} aria-pressed={active===i} onClick={()=>choose(i)} style={{'--stage-color':palette[i]} as React.CSSProperties}><span>{stage.name}</span><small>{stage.stack}</small><span className="data-tool-logos">{stage.tools.map(([icon,name])=><span key={icon} className="data-tool-logo" title={name}><Image src={"/tool-logos/"+icon+".svg"} width={30} height={30} alt={name}/></span>)}</span></button>)}
+        {stages.map((stage,i)=><button type="button" key={stage.name} aria-pressed={active===i} onClick={()=>choose(i)} style={{'--stage-color':palette[i]} as React.CSSProperties}><span>{stage.name}</span><small>{stage.stack}</small><span className="data-tool-logos">{stage.tools.map(([icon,name])=><span key={icon} className="data-tool-logo" title={name}><span className="data-tool-icon"><Image src={"/tool-logos/"+icon+".svg"} width={30} height={30} alt=""/></span><span className="data-tool-name">{name}</span></span>)}</span></button>)}
       </div>
       <div className="data-stage-detail" aria-live="polite"><strong style={{color:palette[active]}}>{stages[active].name}</strong><p>{stages[active].detail}</p><span>Conceptual architecture</span></div>
     </div>

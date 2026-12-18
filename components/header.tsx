@@ -30,7 +30,7 @@ export default function Header(){
   <div className="site-nav-shell">
    <Link className="site-brand" href="/" onClick={()=>navigate('/')} aria-label="Zelalem B. Bogale, home">
     <span className="site-mark">ZB<span>.</span></span>
-    <span className="site-brand-name">Zelalem Bogale<small>DATA &amp; ML ENGINEER</small></span>
+    <span className="site-brand-name">{site.name}<small>DATA &amp; ML ENGINEER</small></span>
    </Link>
    <nav className="site-nav-links" aria-label="Main navigation">
     {nav.map(n=><Link key={n.href} href={n.href} onClick={()=>navigate(n.href)} aria-current={active(n.href)?(n.href==='/cv'?'page':'location'):undefined}>{n.label}</Link>)}

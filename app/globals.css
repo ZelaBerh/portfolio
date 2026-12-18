@@ -119,3 +119,38 @@ header{background:color-mix(in srgb,var(--bg) 90%,var(--panel))!important;backdr
 @media(max-width:700px){.data-experience{padding-top:50px}.data-experience-head{grid-template-columns:1fr;gap:12px}.data-stage-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.data-stage-controls button:nth-child(2){border-right:0}.data-stage-controls button:nth-child(-n+2){border-bottom:1px solid #7b9fc43b}.data-stage-detail{grid-template-columns:1fr;gap:7px;min-height:150px;padding:17px}.data-scene-hint{display:none}.data-console-top{padding:12px 16px}.data-stage-controls button{padding:13px 16px}}
 @media(prefers-reduced-motion:reduce),(hover:none){.data-cursor-light,.data-scene-hint{display:none}.folio-identity,.folio-discipline,.folio-work-band .project-card,.folio-award{transform:none!important}}
 @media print{.data-experience,.data-cursor-light{display:none}}
+
+/* Floating navigation, designed as a compact premium command bar. */
+.site-header{position:sticky;top:0;z-index:40;padding:13px 24px 10px;background:transparent!important;border:0!important;backdrop-filter:none!important;pointer-events:none}
+.site-nav-shell{max-width:1112px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:10px 12px 10px 15px;background:color-mix(in srgb,var(--panel) 93%,transparent);border:1px solid color-mix(in srgb,var(--accent) 20%,var(--border));border-radius:17px;box-shadow:0 8px 30px color-mix(in srgb,var(--fg) 9%,transparent);backdrop-filter:blur(22px);pointer-events:auto}
+.site-brand{display:flex;align-items:center;gap:11px;flex-shrink:0;color:var(--fg)}
+.site-mark{width:42px;height:42px;display:grid;place-content:center;position:relative;background:linear-gradient(145deg,#143960,#277dc8 63%,#7764da);color:white;border-radius:12px;font-size:18px;font-weight:850;letter-spacing:-.07em;box-shadow:0 5px 14px #2673ba3d;isolation:isolate}
+.site-mark>span{position:absolute;right:6px;bottom:4px;color:#83f1e3;font-size:20px}
+.site-brand-name{font-weight:800;letter-spacing:-.045em;font-size:14px;line-height:1.13}
+.site-brand-name small{display:block;font:9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.035em;color:var(--muted);margin-top:5px}
+.site-nav-links{display:flex;align-items:center;padding:4px;border:1px solid var(--border);border-radius:10px;background:color-mix(in srgb,var(--bg) 80%,var(--panel));gap:3px}
+.site-nav-links a{padding:9px 14px;white-space:nowrap;font-size:13px;font-weight:650;border-radius:7px;color:var(--muted);transition:color .2s,background .2s,box-shadow .2s}
+.site-nav-links a:hover,.site-nav-links a[aria-current]{color:var(--accent);background:var(--panel);box-shadow:0 2px 9px color-mix(in srgb,var(--fg) 8%,transparent)}
+.site-nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.site-theme-toggle,.site-menu-toggle{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--fg);cursor:pointer}
+.site-theme-toggle:hover,.site-menu-toggle:hover{color:var(--accent);border-color:var(--accent)}
+.site-contact-button{display:flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(115deg,#126fc2,#5b53c9);color:#fff;padding:11px 13px;border-radius:10px;white-space:nowrap;font-size:13px;font-weight:700;box-shadow:0 5px 16px #3c6ac82d;text-decoration:none}
+.site-contact-button:hover{color:white;filter:brightness(1.13)}
+.site-menu-toggle,.site-mobile-nav{display:none}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.folio section[id]{scroll-margin-top:105px}
+.experience-bullets{list-style:disc;padding-left:20px;display:grid;gap:8px}
+.experience-bullets li::marker{color:var(--accent)}
+.experience-bullets a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:910px){.site-nav-shell{gap:12px}.site-nav-links a{padding:9px 10px}.site-brand-name small{font-size:8px}}
+@media(max-width:770px){.site-header{padding:10px 15px 6px}.site-nav-links{display:none}.site-menu-toggle{display:grid}.site-mobile-nav{display:grid;position:absolute;left:15px;right:15px;top:100%;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:8px;box-shadow:0 14px 34px #071c332a;pointer-events:auto}.site-mobile-nav a{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;border-radius:8px;font-size:14px;font-weight:650}.site-mobile-nav a:hover,.site-mobile-nav a[aria-current]{background:var(--bg);color:var(--accent)}.site-contact-button{display:none}}
+@media(max-width:380px){.site-brand-name{font-size:12px}.site-brand-name small{font-size:8px}.site-nav-actions{gap:6px}.site-mark{width:37px;height:37px}.site-nav-shell{padding:9px 10px}}
+@media print{.site-header{display:none!important}}
+/* Tool logos are attached to the corresponding pipeline step, not a separate tech list. */
+.data-stage-controls button{gap:8px;padding:18px 20px}
+.data-stage-controls .data-tool-logos{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:5px}
+.data-stage-controls .data-tool-logo{display:grid;place-items:center;width:40px;height:40px;background:#f3f7fc;border:1px solid #d5e3f1;border-radius:8px;padding:6px}
+.data-tool-logo img{width:100%;height:100%;object-fit:contain}
+.data-stage-controls button[aria-pressed=true] .data-tool-logo{border-color:var(--stage-color);box-shadow:0 0 10px color-mix(in srgb,var(--stage-color) 24%,transparent)}
+.data-scene{height:clamp(245px,36vw,400px)}
+@media(max-width:700px){.data-stage-controls button{padding:13px 12px}.data-stage-controls .data-tool-logos{gap:5px}.data-stage-controls .data-tool-logo{width:34px;height:34px;padding:5px}}

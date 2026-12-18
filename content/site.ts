@@ -15,10 +15,23 @@ export const pillars=[
  {id:'analytics',label:'Data Analysis',summary:'Decision-ready metrics and executive dashboards.',skills:['Power BI','DAX','Tableau','Looker Studio','Excel','Google Analytics','Statistical analysis','Microsoft Fabric']},
  {id:'ml',label:'Machine Learning',summary:'Models designed for measurable business value.',skills:['Pandas','NumPy','scikit-learn','R','ARIMA','Predictive modeling','FastAPI','LLM evaluation']}
 ];
-export const experience=[
- {role:'Data Engineer',company:'Turing',url:'https://www.turing.com/',mode:'Remote, USA',period:'Feb 2025 to Sep 2026',details:'Developed SQL and Python workflows for data preparation, transformation and analysis using Databricks. Worked across pipeline performance, forecasting and KPI reporting, translating business questions into analytical requirements and reusable outputs.'},
- {role:'Sustainability Data Engineer',company:'Hydrus AI',url:'https://hydrus.ai/',mode:'Remote, USA',period:'Jun 2023 to Jul 2025',details:'Python, SQL, Spark, PostgreSQL, and BigQuery pipelines with a 19% processing-efficiency gain. Power BI ESG dashboards and predictive modeling behind 18% client cost savings.'},
- {role:'Business Intelligence Lead',company:'A2SV | Africa to Silicon Valley',url:'https://www.a2sv.org/',mode:'Technology and product teams',period:'Oct 2021 to Jan 2023',details:'Led business intelligence work across an 11-person team, supporting analytics, reporting, and data-informed decisions for digital product initiatives.'}
+export type ExperienceDetail = { text: string; link?: { label: string; url: string }; after?: string };
+export const experience: { role: string; company: string; url: string; mode: string; period: string; details: ExperienceDetail[] }[] = [
+ {role:'Analyst',company:'Space in Africa',url:'https://spaceinafrica.com/',mode:'Remote',period:'Mar 2026 - Present',details:[
+  {text:'Reconcile national budget, satellite and investment data across sources. Contributed analysis of $828.37M in government space budgets and three forecasts through 2030 to the ',link:{label:'African Space Industry Annual Report 2026',url:'https://spaceinafrica.com/product/african-space-industry-annual-report-2026/'},after:'.'}
+ ]},
+ {role:'Sustainability Data Engineer',company:'Hydrus AI Inc.',url:'https://hydrus.ai/',mode:'Remote, USA',period:'Feb 2025 - Oct 2026',details:[
+  {text:'Developed workforce demographic metrics for New York Life. Reconciled preliminary results against source snapshots and identified the historical data needed to calculate new-hire and attrition metrics.'},
+  {text:'Built SQL-based calculation and validation workflows for enterprise reporting. Developed Power BI dashboards and reporting KPIs for New York Life, MCH Group (Art Basel) and Ultragenyx.'},
+  {text:'Documented platform data and calculation workflows to help users trace source data, review calculation steps and reproduce reporting outputs.'}
+ ]},
+ {role:'Data and LLM Engineer (Contract)',company:'Turing',url:'https://www.turing.com/',mode:'Remote, USA',period:'Jun 2023 - Jul 2025',details:[
+  {text:'Built SQL and Databricks analytics workflows, Python forecasting models and interactive Power BI reports for decision support.'},
+  {text:'Prepared structured datasets and repeatable benchmark checks for LLM evaluation. Analyzed errors in model reasoning and execution.'}
+ ]},
+ {role:'Head of Business Intelligence & Machine Learning',company:'A2SV',url:'https://www.a2sv.org/',mode:'Hybrid',period:'Oct 2019 - Jan 2023',details:[
+  {text:'Led an 11-person BI team and coordinated analytical requirements and delivery across functions. Used Tableau and Google Analytics to assess product and organizational performance.'}
+ ]}
 ];
 export const certifications=['Power BI for Data Analysts','Python Data Analysis','SQL: Data Reporting and Analysis','R for Data Science','Google Analytics','Agile Foundations','Atlassian Agile Project Management','Google Project Management Professional Certificate'];
 

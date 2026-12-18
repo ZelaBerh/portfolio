@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 
 const stages = [
-  { name: 'Ingest', stack: 'APIs · Files · Databases', detail: 'Capture structured and unstructured records from distributed sources, with schema checks and repeatable ingestion.' },
-  { name: 'Transform', stack: 'Python · SQL · Spark · dbt', detail: 'Clean, validate, join and model raw records into consistent, tested datasets.' },
-  { name: 'Store', stack: 'Warehouses · Data lakes', detail: 'Organize trusted datasets in scalable storage with lineage, partitioning and governed access.' },
-  { name: 'Serve', stack: 'BI · ML · APIs', detail: 'Deliver actionable metrics, predictions and reliable data products to the people and systems that need them.' },
+  { name: 'Ingest', stack: 'Collect records', tools: [['python','Python'],['mysql-icon','MySQL'],['postgresql','PostgreSQL']], detail: 'Capture structured and unstructured records from distributed sources, with schema checks and repeatable ingestion.' },
+  { name: 'Transform', stack: 'Clean, validate & model', tools: [['python','Python'],['apache-spark','Apache Spark'],['dbt-icon','dbt'],['databricks-icon','Databricks']], detail: 'Clean, validate, join and model raw records into consistent, tested datasets. The funnel represents filtering and the grid represents clean modeled rows.' },
+  { name: 'Store', stack: 'Persist & govern', tools: [['postgresql','PostgreSQL'],['googlebigquery','BigQuery'],['databricks-icon','Databricks']], detail: 'Organize trusted datasets in scalable storage with lineage, partitioning and governed access. The database cylinder and storage rack represent persistent datasets.' },
+  { name: 'Serve', stack: 'Deliver insight & predictions', tools: [['microsoft-power-bi','Power BI'],['tableau-icon','Tableau'],['fastapi-icon','FastAPI'],['scikitlearn','scikit-learn']], detail: 'Deliver actionable metrics, predictions and reliable data products to the people and systems that need them.' },
 ] as const;
 
 type Point = [number, number, number];
@@ -48,7 +49,7 @@ export function PipelineScene() {
       if (!ctx || !width || !height) return;
       ctx.clearRect(0, 0, width, height);
       const horizontal = width >= 600;
-      const scale = Math.min(width / (horizontal ? 10.5 : 9.5), height / 5.7);
+      const scale = Math.min(width / (horizontal ? 10.5 : 9.5), height / 5.1);
       const yaw = -.34 + tiltX * .28;
       const pitch = .57 + tiltY * .16;
       const c = Math.cos(yaw), s = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
@@ -90,6 +91,19 @@ export function PipelineScene() {
         for (const face of faces) polygon(face.p, color+face.shade, color+(lit?'df':'88'));
       }
 
+      function ring(x:number,y:number,z:number,r:number):Point[] {
+        return Array.from({length:24},(_,k)=>{const angle=k/24*Math.PI*2;return [x+Math.cos(angle)*r,y,z+Math.sin(angle)*r] as Point;});
+      }
+      function solidRings(lower:Point[],upper:Point[],color:string,lit:boolean) {
+        const sides=lower.map((p,k)=>[p,lower[(k+1)%lower.length],upper[(k+1)%upper.length],upper[k]]);
+        sides.sort((a,b)=>a.reduce((n,p)=>n+project(p).depth,0)-b.reduce((n,p)=>n+project(p).depth,0));
+        sides.forEach((side,k)=>polygon(side,color+(k%2?'46':'33'),color+'6b'));
+        polygon(upper,color+(lit?'80':'50'),color+'bf');
+      }
+      function traceRing(points:Point[],color:string) {
+        points.forEach((p,k)=>line(p,points[(k+1)%points.length],color,1.1));
+      }
+
       // World-space grid and connected data lanes.
       for (let i=-5;i<=5;i+=.5) line([i,-.13,-2.1],[i,-.13,2.1],'#83aee51c');
       for (let i=-2;i<=2;i+=.5) line([-5,-.13,i],[5,-.13,i],'#83aee51c');
@@ -110,34 +124,62 @@ export function PipelineScene() {
         box(x,-.12,0,base,.16,base,color,lit);
         polygon([[x-.94,-.13,-.94],[x+.94,-.13,-.94],[x+.94,-.13,.94],[x-.94,-.13,.94]],'transparent',color+(lit?'cb':'3b'));
         if (i===0) {
-          // Independent source records.
-          const cells: Point[] = [];
-          for (const dx of [-.43,0,.43]) for (const dz of [-.43,0,.43]) cells.push([x+dx,0,dz]);
-          cells.sort((a,b)=>project(a).depth-project(b).depth);
-          cells.forEach(([cx,,cz],k)=>box(cx,.08,cz,.34,.34+((k*7)%5)*.13,.34,color,lit));
-        } else if (i===1) {
-          // Multiple transformation layers with aligned processing cells.
-          for (let k=0;k<4;k++) {
-            const y=.12+k*.31;
-            box(x,y,0,1.14,.13,1.14,color,lit);
-            for (let j=0;j<3;j++) {
-              const z=-.33+j*.33;
-              line([x-.47,y+.15,z],[x+.47,y+.15,z],color+'ae');
-              dot([x-.38+((time*.65+j*.27+k*.17)%1)*.76,y+.17,z],color,1.65,lit);
-            }
+          // Three source documents with individual records converging into an intake port.
+          const sources=[{dx:-.52,h:.88},{dx:0,h:1.15},{dx:.52,h:.72}];
+          for (const source of sources) {
+            const sx=x+source.dx;
+            box(sx,.18,-.25,.37,source.h,.23,color,lit);
+            for(let row=0;row<3;row++) line([sx-.115,.30+row*.15,.0],[sx+.115,.30+row*.15,.0],color+'e0',1.3);
+            line([sx,.18,.01],[sx,.18,.50],color+'b0',1.5);
+            line([sx,.18,.50],[x,.18,.68],color+'b0',1.5);
+            const t=(time*.52+source.dx+1)%1;
+            dot([sx+(x-sx)*t,.19,.5+.18*t],color,2,true);
           }
+          box(x,.04,.61,.65,.30,.35,color,lit);
+        } else if (i===1) {
+          // A filter funnel visibly converts scattered inputs into a tidy row/column table.
+          const top=ring(x-.12,1.47,-.18,.67);
+          const throat=ring(x-.12,.55,-.18,.17);
+          solidRings(throat,top,color,lit);
+          traceRing(top,color+'ff');
+          const outlet=ring(x-.12,.30,-.18,.17);
+          solidRings(outlet,throat,color,lit);
+          for(let k=0;k<7;k++){
+            const t=(time*.53+k/7)%1;
+            const a=k*2.4, r=.47*(1-t)+.07;
+            dot([x-.12+Math.cos(a)*r,1.77-t*1.14,-.18+Math.sin(a)*r],k%3===0?'#f0d687':color,2.4,true);
+          }
+          // An output table of typed, normalized records.
+          box(x+.08,.10,.40,1.23,.13,.69,color,lit);
+          for(let k=0;k<5;k++)line([x-.48+k*.27,.25,.10],[x-.48+k*.27,.25,.71],color+'be');
+          for(let k=0;k<4;k++)line([x-.49,.25,.10+k*.20],[x+.65,.25,.10+k*.20],color+'be');
+          for(let k=0;k<4;k++)dot([x-.35+k*.27,.27,.20+((k*2)%3)*.2],color,1.9,lit);
         } else if (i===2) {
-          // Layered warehouse volumes.
-          for (let k=0;k<5;k++) {
-            box(x,.09+k*.24,0,1.13,.16,1.13,color,lit);
-            for (let j=0;j<3;j++) dot([x-.35+j*.35,.18+k*.24,.58],color,1.7,lit);
+          // A recognizably cylindrical database plus a physical storage rack with drive bays.
+          const cx=x-.39, cz=-.04, radius=.48;
+          solidRings(ring(cx,.06,cz,radius),ring(cx,1.20,cz,radius),color,lit);
+          for(const y of [.15,.48,.82,1.18])traceRing(ring(cx,y,cz,radius),color+'ed');
+          polygon(ring(cx,1.22,cz,.31),color+'36',color+'d0');
+          box(x+.52,.07,-.08,.60,1.26,.79,color,lit);
+          for(let k=0;k<4;k++){
+            const y=.21+k*.28;
+            polygon([[x+.27,y,.326],[x+.77,y,.326],[x+.77,y+.18,.326],[x+.27,y+.18,.326]],'#152d49',color+'c9');
+            dot([x+.36,y+.09,.35],k%2===0?color:'#55e3d2',1.7,true);
+            line([x+.46,y+.09,.35],[x+.68,y+.09,.35],color+'a0',1.2);
           }
         } else {
-          // Serving layer: output bars built from trusted data.
-          const bars=[.46,.81,1.26,.68,1.05];
-          const positions=bars.map((h,k)=>({x:x-.52+k*.26,h}));
-          positions.sort((a,b)=>project([a.x,0,0]).depth-project([b.x,0,0]).depth);
-          for (const p of positions) box(p.x,.08,0,.19,p.h,.65,color,lit);
+          // A dashboard monitor: bar chart, trend line and individual output tiles.
+          box(x,.05,-.08,.92,.12,.60,color,lit);
+          box(x,.17,-.13,.22,.48,.22,color,lit);
+          box(x,.53,-.16,1.65,1.1,.18,color,lit);
+          const z=-.052;
+          polygon([[x-.74,.62,z],[x+.74,.62,z],[x+.74,1.54,z],[x-.74,1.54,z]],'#132947',color+'d0');
+          line([x-.65,1.40,z+.01],[x-.04,1.40,z+.01],color+'d0',1.8);
+          const bars=[.22,.38,.31,.55];
+          bars.forEach((h,k)=>polygon([[x-.63+k*.16,.76,z+.01],[x-.52+k*.16,.76,z+.01],[x-.52+k*.16,.76+h,z+.01],[x-.63+k*.16,.76+h,z+.01]],color+'aa',color+'e0'));
+          const trend:Point[]=[[x+.10,.80,z+.02],[x+.24,1.02,z+.02],[x+.36,.94,z+.02],[x+.52,1.22,z+.02],[x+.64,1.40,z+.02]];
+          trend.forEach((p,k)=>{if(k)line(trend[k-1],p,'#55e3d2',1.6);dot(p,'#55e3d2',1.7,true)});
+          line([x+.06,.73,z+.01],[x+.65,.73,z+.01],color+'93',1);
         }
         const anchor=project([x,-.14,1.15]);
         ctx.font='600 11px ui-monospace, SFMono-Regular, Consolas, monospace';
@@ -201,7 +243,7 @@ export function PipelineScene() {
       <div className="data-console-top"><span><i/> Interactive pipeline model</span><button type="button" onClick={toggle} aria-pressed={paused}>{paused?'▶ Resume':'Ⅱ Pause'}</button></div>
       <div ref={scene} className="data-scene"><canvas ref={canvas} aria-hidden="true"/><span className="data-scene-hint">Move your cursor to change perspective</span></div>
       <div className="data-stage-controls" role="group" aria-label="Pipeline stages">
-        {stages.map((stage,i)=><button type="button" key={stage.name} aria-pressed={active===i} onClick={()=>choose(i)} style={{'--stage-color':palette[i]} as React.CSSProperties}><span>{stage.name}</span><small>{stage.stack}</small></button>)}
+        {stages.map((stage,i)=><button type="button" key={stage.name} aria-pressed={active===i} onClick={()=>choose(i)} style={{'--stage-color':palette[i]} as React.CSSProperties}><span>{stage.name}</span><small>{stage.stack}</small><span className="data-tool-logos">{stage.tools.map(([icon,name])=><span key={icon} className="data-tool-logo" title={name}><Image src={"/tool-logos/"+icon+".svg"} width={30} height={30} alt={name}/></span>)}</span></button>)}
       </div>
       <div className="data-stage-detail" aria-live="polite"><strong style={{color:palette[active]}}>{stages[active].name}</strong><p>{stages[active].detail}</p><span>Conceptual architecture</span></div>
     </div>
